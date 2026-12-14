@@ -482,37 +482,71 @@ nav a:hover{background:rgba(255,255,255,.12)}
 
 <style>
 .ct{background:var(--sea);color:#fff}
-.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
-.ct p,.ct li{color:#d7e6ef}
-.ct ul{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:8px}
-form.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:18px}
-form.cf .w{grid-column:1/-1}
-textarea{min-height:120px;resize:vertical}
-#ok{grid-column:1/-1;margin:0;font-weight:500;color:var(--sea)}
-@media(max-width:820px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){form.cf{grid-template-columns:minmax(0,1fr)}}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ct .intro p{color:#d7e6ef;font-size:18px}
+.ways{list-style:none;margin:28px 0;padding:0;display:grid;gap:12px}
+.ways a,.ways div{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.08);text-decoration:none;min-height:64px}
+.ways a:hover{background:rgba(255,255,255,.14)}
+.ways svg{flex:none;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--acc)}
+.ways b{display:block;font-size:17px}
+.ways span{font-size:14px;color:#b9cfdc}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#d7e6ef}
+.trust span::before{content:"✓ ";color:#fff;font-weight:700}
+form.cf{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3.5vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.25);display:grid;gap:18px}
+form.cf h3{font-size:26px;margin:0}
+form.cf .sub{margin:-8px 0 0;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form.cf label{display:grid;gap:6px;font-weight:600;font-size:14px}
+form.cf input,form.cf textarea{font:16px Inter,sans-serif;width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .15s}
+form.cf input:focus,form.cf textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px light-dark(#d9e9f3,#163548)}
+form.cf textarea{min-height:110px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;font-size:15px;cursor:pointer}
+.chips input:checked+label{background:var(--sea);border-color:var(--sea);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+form.cf button{width:100%;justify-content:center;min-height:54px;font-size:17px}
+.legal{font-size:13px;color:var(--mute);margin:0}
+#ok{margin:0;padding:12px 14px;border-radius:12px;background:light-dark(#e6f2ea,#13301f);color:light-dark(#1d5a35,#a6dcb8);font-weight:500}
+@media(max-width:860px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band ct" id="contact">
  <div class="wrap">
-  <address style="font-style:normal">
-   <h2>Contactez Adrien Puron</h2>
-   <p>Estimation, recherche ou financement : je vous réponds sous 24 h ouvrées.</p>
-   <ul>
-    <li>Téléphone : <a href="tel:+33666307148">06 66 30 71 48</a></li>
-    <li>E-mail : <a href="mailto:Adrien.puron@safti.fr">Adrien.puron@safti.fr</a></li>
-    <li>Échanges possibles en visio : FaceTime, WhatsApp, Messenger</li>
-    <li>Basé à Ploemeur (56270) · Pays de Lorient, Quiberon, Paris</li>
+  <address class="intro" style="font-style:normal">
+   <h2>Parlons de votre projet</h2>
+   <p>Estimation, recherche ou financement : laissez-moi un message ou appelez-moi directement. Je vous réponds sous 24 h ouvrées.</p>
+   <ul class="ways">
+    <li><a href="tel:+33666307148"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span style="color:inherit"><b>06 66 30 71 48</b><span>Appel ou SMS</span></span></a></li>
+    <li><a href="mailto:Adrien.puron@safti.fr"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span style="color:inherit"><b>Adrien.puron@safti.fr</b><span>Par e-mail</span></span></a></li>
+    <li><div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span style="color:inherit"><b>En visio</b><span>FaceTime, WhatsApp ou Messenger</span></span></div></li>
    </ul>
+   <div class="trust"><span>Gratuit et sans engagement</span><span>Réponse sous 24 h</span><span>Ploemeur, Lorient, Quiberon, Paris</span></div>
   </address>
   <form class="cf" id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
    <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir<input name="bot-field"></label></p>
-   <label for="nom">Nom<input id="nom" name="nom" required autocomplete="name"></label>
-   <label for="tel">Téléphone<input id="tel" name="telephone" type="tel" autocomplete="tel"></label>
-   <label for="mail" class="w">E-mail<input id="mail" name="email" type="email" required autocomplete="email"></label>
-   <label for="obj" class="w">Votre projet<select id="obj" name="projet"><option>Vendre un bien</option><option>Acheter un bien</option><option>Rendez-vous budget (10 min)</option><option>Financer un achat</option><option>Acheter et financer</option></select></label>
-   <label for="msg" class="w">Message<textarea id="msg" name="message" placeholder="Commune, type de bien, délai…"></textarea></label>
-   <button class="btn a w" type="submit">Envoyer ma demande</button>
+   <h3>Demande d'information</h3>
+   <p class="sub">Quelques mots suffisent, je vous recontacte rapidement.</p>
+   <fieldset>
+    <legend>Votre projet</legend>
+    <div class="chips">
+     <input type="radio" name="projet" id="p1" value="Vendre" checked><label for="p1">Vendre</label>
+     <input type="radio" name="projet" id="p2" value="Acheter"><label for="p2">Acheter</label>
+     <input type="radio" name="projet" id="p3" value="Rendez-vous budget (10 min)"><label for="p3">Mon budget</label>
+     <input type="radio" name="projet" id="p4" value="Financer un achat"><label for="p4">Financer</label>
+    </div>
+   </fieldset>
+   <div class="row">
+    <label for="nom">Nom<input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></label>
+    <label for="tel">Téléphone<input id="tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+   </div>
+   <label for="mail">E-mail<input id="mail" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
+   <label for="msg">Message<textarea id="msg" name="message" placeholder="Commune, type de bien, délai…"></textarea></label>
+   <button class="btn a" type="submit">Envoyer ma demande</button>
    <p id="ok" hidden></p>
+   <p class="legal">Vos coordonnées servent uniquement à répondre à votre demande.</p>
   </form>
  </div>
 </section>
