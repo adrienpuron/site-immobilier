@@ -498,6 +498,7 @@ form.cf .sub{margin:-8px 0 0;color:var(--mute);font-size:15px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 form.cf label{display:grid;gap:6px;font-weight:600;font-size:14px}
 form.cf input,form.cf textarea{font:16px Inter,sans-serif;width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .15s}
+form.cf input:user-invalid{border-color:var(--acc)}
 form.cf input:focus,form.cf textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px light-dark(#d9e9f3,#163548)}
 form.cf textarea{min-height:110px;resize:vertical}
 fieldset{border:0;margin:0;padding:0}
@@ -539,14 +540,14 @@ form.cf button{width:100%;justify-content:center;min-height:54px;font-size:17px}
     </div>
    </fieldset>
    <div class="row">
-    <label for="nom">Nom<input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></label>
-    <label for="tel">Téléphone<input id="tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+    <label for="nom">Nom *<input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></label>
+    <label for="tel">Téléphone *<input id="tel" name="telephone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="06 12 34 56 78" pattern="0[1-9]([ .\-]?[0-9]{2}){4}" title="Numéro à 10 chiffres, par exemple 06 12 34 56 78"></label>
    </div>
-   <label for="mail">E-mail<input id="mail" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
+   <label for="mail">E-mail *<input id="mail" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
    <label for="msg">Message<textarea id="msg" name="message" placeholder="Commune, type de bien, délai…"></textarea></label>
    <button class="btn a" type="submit">Envoyer ma demande</button>
    <p id="ok" hidden></p>
-   <p class="legal">Vos coordonnées servent uniquement à répondre à votre demande.</p>
+   <p class="legal">* Champs obligatoires. Vos coordonnées servent uniquement à répondre à votre demande.</p>
   </form>
  </div>
 </section>
