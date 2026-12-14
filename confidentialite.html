@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c171e);--ink:light-dark(#13202a,#e6edf1);--mute:light-dark(#4d5d68,#9fb0ba);--sea:light-dark(#0b4a6e,#0e3a55);--sand:light-dark(#f3ead9,#16252e);--line:light-dark(#dfe5e9,#24343e);--acc:#e4572e;--card:light-dark(#ffffff,#111f28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
 h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
@@ -44,12 +44,16 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .hb a{background:var(--acc);border-color:var(--acc)}
 .hb svg{width:18px;height:18px}
 @media(max-width:1000px){
- header .wrap{min-height:60px}
+ header{position:-webkit-sticky;position:sticky}
+ header .wrap{flex-wrap:wrap;min-height:0;padding-top:8px;gap:8px 12px}
  .hb{display:flex}
- nav{display:none;position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:100%;flex-direction:column;gap:0;background:var(--sea);padding:6px max(5vw,16px) 18px;box-shadow:0 16px 30px rgba(0,0,0,.25);max-height:calc(100vh - 60px);overflow-y:auto}
- header.open nav{display:flex}
- nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.14);font-size:17px}
- nav a:last-child{border-bottom:0}
+ .hb a,.hb button{min-height:40px}
+ nav{order:3;flex:0 0 auto;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 10px;overflow-x:auto;scrollbar-width:none;gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ nav::-webkit-scrollbar{display:none}
+ nav a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:15px}
+ header.open nav{position:absolute;top:100%;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));width:auto;margin:0;flex-direction:column;gap:0;background:var(--sea);padding:6px max(5vw,16px) 18px;box-shadow:0 16px 30px rgba(0,0,0,.25);max-height:calc(100vh - 60px);overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+ header.open nav a{background:none;border-radius:0;border-bottom:1px solid rgba(255,255,255,.14);padding:14px 4px;font-size:17px}
+ header.open nav a:last-child{border-bottom:0}
 }
 @media(max-width:400px){.logo small{display:none}.hb a span{display:none}}
 </style>
