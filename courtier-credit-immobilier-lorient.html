@@ -27,27 +27,43 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .btn.a{background:var(--acc);color:#fff}.btn.b{border-color:currentColor}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lead{font-size:18px;color:var(--mute)}.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:600px){.band{padding-block:40px}h2{font-size:28px}.lead{font-size:17px}}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;padding-inline:max(5vw,16px)}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;position:relative}
 .logo{font-family:Fraunces,Georgia,serif;font-size:20px;text-decoration:none;margin-right:auto;line-height:1.1}
 .logo small{display:block;font:500 13px Inter,sans-serif;opacity:.8}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500}
+nav{display:flex;gap:4px}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500}
 nav a:hover{background:rgba(255,255,255,.12)}
-@media(max-width:760px){header .wrap{padding-block:8px}nav{width:100%;order:3}}
+.hb{display:none;align-items:center;gap:8px}
+.hb a,.hb button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);background:none;cursor:pointer}
+.hb a{background:var(--acc);border-color:var(--acc)}
+.hb svg{width:18px;height:18px}
+@media(max-width:1000px){
+ header .wrap{min-height:60px}
+ .hb{display:flex}
+ nav{display:none;position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:100%;flex-direction:column;gap:0;background:var(--sea);padding:6px max(5vw,16px) 18px;box-shadow:0 16px 30px rgba(0,0,0,.25);max-height:calc(100vh - 60px);overflow-y:auto}
+ header.open nav{display:flex}
+ nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.14);font-size:17px}
+ nav a:last-child{border-bottom:0}
+}
+@media(max-width:400px){.logo small{display:none}.hb a span{display:none}}
 </style>
 <header>
  <div class="wrap">
   <a class="logo" href="index.html">Adrien Puron<small>Conseiller immobilier & courtier</small></a>
-  <nav aria-label="Navigation principale">
+  <div class="hb"><a href="tel:+33666307148" aria-label="Appeler Adrien Puron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+  <nav id="mainnav" aria-label="Navigation principale">
    <a href="index.html#biens">Biens</a><a href="index.html#services">Services</a><a href="index.html#prix">Prix au m²</a><a href="index.html#budget">Budget</a><a href="index.html#secteurs">Secteurs</a><a href="index.html#apropos">À propos</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a>
   </nav>
  </div>
+<script>{const h=document.querySelector('header'),b=document.getElementById('mb');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu'});h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='Menu'}))}</script>
 </header>
 <main>
 <style>
